@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Twitter Sentiment Analysis</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">💬</div>
+
+        <h1>Twitter Sentiment Analysis</h1>
+
+        <p class="subtitle">
+            Analyze text using Machine Learning and NLP
+        </p>
+
+        <form method="POST">
+
+            <textarea
+                name="tweet"
+                placeholder="Type a tweet here..."
+                required
+            >{{ tweet }}</textarea>
+
+            <button type="submit">
+                Analyze Sentiment
+            </button>
+
+        </form>
+
+        {% if sentiment %}
+
+        <div class="result">
+
+            <h2>Analysis Result</h2>
+
+            {% if sentiment|lower == "positive" %}
+
+            <div class="sentiment positive">
+                <span class="emoji">😊</span>
+                <span>POSITIVE</span>
+            </div>
+
+            {% elif sentiment|lower == "negative" %}
+
+            <div class="sentiment negative">
+                <span class="emoji">😞</span>
+                <span>NEGATIVE</span>
+            </div>
+
+            {% else %}
+
+            <div class="sentiment neutral">
+                <span class="emoji">😐</span>
+                <span>NEUTRAL</span>
+            </div>
+
+            {% endif %}
+
+            <div class="confidence">
+                Confidence Score:
+                <strong>{{ confidence }}%</strong>
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <p class="footer">
+            Powered by NLP, TF-IDF and Logistic Regression
+        </p>
+
+    </div>
+
+</body>
+</html>
